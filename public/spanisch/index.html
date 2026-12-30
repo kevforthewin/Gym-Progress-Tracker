@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Spanisch für unterwegs</title>
+<meta name="claude:search" content="Karteikarten-App zum Spanischlernen für Backpacking in Lateinamerika: Vokabeln und einfache Sätze, Deutsch zu Spanisch und umgekehrt. Karte umdrehen, Gewusst oder Nochmal tippen, dazu eine Liste zum Nachschlagen mit Suche und Aussprache. Mangogelb mit einem bunten Bus, der den Fortschritt zeigt. Vokabeltrainer, flashcards, phrasebook, ähnlich Anki.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Spanisch">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffc93c,#0d3b47);--ink:light-dark(#2a1538,#fff3d6);--card:light-dark(#fffdf7,#155464);--soft:light-dark(#ffdd80,#134855);--hot:light-dark(#c81e55,#ff8aa5);--onhot:light-dark(#fff,#2a1538);--hill:light-dark(#f2a62b,#1a6172);--road:light-dark(#2a1538,#062630)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Rubik,system-ui,sans-serif;overflow-x:clip}
+main{max-width:620px;margin:auto;padding:16px 16px 40px}
+h1{font-size:26px;line-height:1.05;margin:0}
+header{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:12px}
+button,select,input{font:inherit;color:inherit;min-height:44px;border:0;border-radius:12px;background:var(--soft);padding:0 14px}
+button{cursor:pointer;font-weight:500}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.seg{display:flex;background:var(--soft);border-radius:12px}
+#view button{flex:none;padding:0 14px}
+.seg button{flex:1 1 auto;padding:0 10px;white-space:nowrap}
+.seg [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.set{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.set select,#q{width:100%}
+.set select{grid-column:1/-1}
+@media(max-width:480px){.set .seg{grid-column:1/-1}}
+#road{display:block;width:100%;height:92px;margin-top:10px}
+#bus{transition:transform .5s}
+#card{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;width:100%;min-height:250px;padding:20px;border-radius:0 0 20px 20px;background:var(--card);text-align:center;cursor:pointer}
+#card small,.muted{font-size:14px;opacity:.8}
+.big{font-size:clamp(25px,6.5vw,34px);line-height:1.15;font-weight:700;overflow-wrap:break-word;max-width:100%}
+.ans{color:var(--hot)}
+.row{display:flex;gap:10px;margin-top:12px}
+.row button{flex:1;min-height:56px;font-size:17px}
+.go{background:var(--hot);color:var(--onhot)}
+#say{margin-top:10px}
+h2{font-size:20px;margin:26px 0 6px}
+ul{list-style:none;margin:0;padding:0 14px;background:var(--card);border-radius:14px}
+li{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--soft)}
+li:last-child{border:0}
+li div{flex:1}li b{display:block}
+li button{flex:none;width:44px;padding:0;display:grid;place-items:center}
+svg.ic{width:20px;height:20px;fill:currentColor;vertical-align:-4px}
+@media(prefers-reduced-motion:reduce){#bus{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>Spanisch für unterwegs</h1>
+<div class="seg" id="view"><button data-v="learn">Üben</button><button data-v="list">Nachschlagen</button></div></header>
+<div class="set">
+<select id="topic" aria-label="Thema"></select>
+<div class="seg" id="dir" role="group" aria-label="Richtung"><button data-v="de">DE → ES</button><button data-v="es">ES → DE</button><button data-v="mix">Mix</button></div>
+<div class="seg" id="kind" role="group" aria-label="Art"><button data-v="all">Alles</button><button data-v="w">Wörter</button><button data-v="s">Sätze</button></div>
+</div>
+<section id="learn">
+<svg id="road" viewBox="0 0 600 92" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Bus zeigt den Fortschritt der Runde">
+<path fill="var(--hill)" d="M0 78 70 38l35 18 75-50 65 48 45-24 80 40 70-46 60 34 40-20 60 40v14H0z"/>
+<path fill="var(--card)" d="M180 6l-24 16 12 4 12-7 12 9 10-6z"/>
+<path fill="var(--road)" d="M0 78h600v14H0z"/><path stroke="var(--bg)" stroke-width="2" stroke-dasharray="16 14" d="M0 85h600"/>
+<g id="bus"><path fill="#8a4b20" d="M14 22h20v-9H14zM38 22h16v-6H38z"/><path fill="#2f9e6e" d="M57 22h15v-10H57z"/>
+<rect x="4" y="22" width="92" height="6" rx="3" fill="#1c6fb8"/><path fill="#d9264f" d="M6 28h80l8 16 16 5q4 2 4 7v16H6z"/>
+<path fill="#e9f7fb" d="M12 32h16v14H12zM32 32h16v14H32zM52 32h16v14H52zM72 32h11l6 14H72z"/>
+<path fill="#1c6fb8" d="M6 52h108v7H6z"/><path fill="#ffd95a" d="M14 52l6 7 6-7zM34 52l6 7 6-7zM54 52l6 7 6-7zM74 52l6 7 6-7zM108 61h6v6h-6z"/>
+<g fill="#1b1022"><circle cx="28" cy="72" r="10"/><circle cx="90" cy="72" r="10"/></g><g fill="#e8e0d0"><circle cx="28" cy="72" r="4"/><circle cx="90" cy="72" r="4"/></g></g>
+</svg>
+<div id="card" tabindex="0" role="button" aria-live="polite"></div>
+<div class="row" id="acts"></div>
+<p class="muted" id="stat"></p>
+</section>
+<section id="list" hidden>
+<p><input id="q" type="search" placeholder="Deutsch oder Spanisch suchen" aria-label="Suchen"></p>
+<div id="out"></div>
+</section>
+</main>
+<script>
+{
+// Neue Einträge: "Spanisch|Deutsch|Hinweis (optional)" – w = Wörter, s = Sätze. Der spanische Text ist der Schlüssel für den Lernstand.
+const DATA=[
+{t:'Basics',w:`hola|hallo
+buenos días|guten Morgen
+buenas tardes|guten Tag (nachmittags)
+buenas noches|guten Abend / gute Nacht
+chao|tschüss|Oft auch „chau“ geschrieben
+hasta luego|bis später
+por favor|bitte (Bitte um etwas)
+gracias|danke
+de nada|gern geschehen|In Kolumbien oft „con gusto“
+perdón|Entschuldigung
+con permiso|darf ich mal durch?
+sí|ja
+no|nein
+tal vez|vielleicht
+bien|gut (Befinden)
+mal|schlecht (Befinden)
+aquí|hier|Auch „acá“
+allá|dort drüben
+¿qué?|was?
+¿quién?|wer?
+¿cuándo?|wann?
+¿por qué?|warum?
+¿cómo?|wie?
+y|und
+o|oder
+con|mit
+sin|ohne
+muy|sehr
+más|mehr
+menos|weniger
+también|auch`,s:`No entiendo.|Ich verstehe nicht.
+Hablo un poco de español.|Ich spreche ein bisschen Spanisch.
+¿Habla inglés?|Sprechen Sie Englisch?
+¿Puede hablar más despacio, por favor?|Können Sie bitte langsamer sprechen?
+¿Puede repetir, por favor?|Können Sie das bitte wiederholen?
+¿Cómo se dice esto en español?|Wie sagt man das auf Spanisch?
+¿Qué significa esto?|Was bedeutet das?
+No sé.|Ich weiß nicht.
+¿Me puede ayudar?|Können Sie mir helfen?
+No hay problema.|Kein Problem.`},
+{t:'Zahlen und Zeit',w:`uno|eins
+dos|zwei
+tres|drei
+cuatro|vier
+cinco|fünf
+seis|sechs
+siete|sieben
+ocho|acht
+nueve|neun
+diez|zehn
+quince|fünfzehn
+veinte|zwanzig
+treinta|dreißig
+cincuenta|fünfzig
+cien|hundert
+quinientos|fünfhundert
+mil|tausend
+diez mil|zehntausend
+hoy|heute
+mañana|morgen
+pasado mañana|übermorgen
+ayer|gestern
+ahora|jetzt|„Ahorita“ kann gleich, später oder nie heißen
+temprano|früh
+tarde|spät
+la hora|die Stunde / Uhrzeit
+el día|der Tag
+la noche|die Nacht
+la semana|die Woche
+el mes|der Monat
+lunes|Montag
+martes|Dienstag
+miércoles|Mittwoch
+jueves|Donnerstag
+viernes|Freitag
+sábado|Samstag
+domingo|Sonntag`,s:`¿Qué hora es?|Wie spät ist es?
+Son las tres y media.|Es ist halb vier.
+¿A qué hora?|Um wie viel Uhr?
+A las ocho de la mañana.|Um acht Uhr morgens.
+¿Cuánto tiempo dura?|Wie lange dauert es?
+Nos vemos mañana.|Wir sehen uns morgen.`},
+{t:'Hostel und Hotel',w:`el hostal|das Hostel
+el hotel|das Hotel
+la habitación|das Zimmer|Auch „el cuarto“
+la habitación privada|das Privatzimmer
+el dormitorio compartido|der Schlafsaal
+la cama|das Bett
+la litera|das Etagenbett|In Kolumbien „el camarote“
+la reserva|die Reservierung|Auch „la reservación“
+la llave|der Schlüssel
+el baño|das Bad / die Toilette
+el baño compartido|das Gemeinschaftsbad
+la ducha|die Dusche|In Mexiko „la regadera“
+el agua caliente|das warme Wasser
+la toalla|das Handtuch
+la sábana|das Bettlaken
+la cobija|die Decke|In Chile, Peru, Argentinien „la frazada“
+la almohada|das Kissen
+el papel higiénico|das Toilettenpapier
+el ventilador|der Ventilator
+el aire acondicionado|die Klimaanlage
+el casillero|das Schließfach|Auch „el locker“
+el candado|das Vorhängeschloss
+la cocina|die Küche
+la lavandería|die Wäscherei
+la ropa|die Kleidung / Wäsche
+la mochila|der Rucksack
+el enchufe|die Steckdose
+el desayuno incluido|Frühstück inklusive
+limpio|sauber
+sucio|schmutzig
+ruidoso|laut
+tranquilo|ruhig`,s:`Tengo una reserva.|Ich habe eine Reservierung.
+¿Tiene una habitación libre?|Haben Sie ein freies Zimmer?
+¿Cuánto cuesta por noche?|Wie viel kostet es pro Nacht?
+Una cama en el dormitorio, por favor.|Ein Bett im Schlafsaal, bitte.
+Para dos noches.|Für zwei Nächte.
+¿Puedo ver la habitación?|Kann ich das Zimmer sehen?
+¿El desayuno está incluido?|Ist das Frühstück inklusive?
+¿Cuál es la clave del wifi?|Wie ist das WLAN-Passwort?|Auch „la contraseña“
+¿Hay agua caliente?|Gibt es warmes Wasser?
+¿A qué hora es el check-out?|Wann ist Check-out?
+¿Puedo dejar mi mochila aquí?|Kann ich meinen Rucksack hier lassen?
+La ducha no funciona.|Die Dusche funktioniert nicht.
+Quiero quedarme una noche más.|Ich möchte eine Nacht länger bleiben.
+¿Se puede lavar ropa aquí?|Kann man hier Wäsche waschen?`},
+{t:'Bus und Transport',w:`el bus|der Bus|Auch „colectivo“ oder „micro“, in Mexiko „camión“, in der Karibik „guagua“
+el bus nocturno|der Nachtbus
+la terminal de buses|der Busbahnhof
+la parada|die Haltestelle|In Kolumbien „el paradero“
+el boleto|das Ticket|In Kolumbien „el tiquete“, sonst auch „el pasaje“
+de ida|einfache Fahrt
+de ida y vuelta|hin und zurück
+el asiento|der Sitzplatz
+la ventana|das Fenster
+el pasillo|der Gang
+el equipaje|das Gepäck
+la salida|die Abfahrt / der Ausgang
+la llegada|die Ankunft
+el retraso|die Verspätung
+directo|direkt
+el taxi|das Taxi
+el conductor|der Fahrer|Auch „el chofer“
+el carro|das Auto|In Argentinien und Chile „el auto“
+la moto|das Motorrad
+la bicicleta|das Fahrrad
+el barco|das Schiff
+la lancha|das Motorboot
+el avión|das Flugzeug
+el aeropuerto|der Flughafen
+la frontera|die Grenze
+el pasaporte|der Reisepass
+el sello|der Stempel
+la carretera|die Landstraße
+tomar|nehmen (Bus, Taxi)|Nicht „coger“ sagen: in vielen Ländern vulgär
+bajar|aussteigen
+subir|einsteigen`,s:`Un boleto a Cusco, por favor.|Ein Ticket nach Cusco, bitte.
+¿A qué hora sale el bus?|Wann fährt der Bus ab?
+¿A qué hora llega?|Wann kommt er an?
+¿De dónde sale el bus?|Wo fährt der Bus ab?
+¿Este bus va al centro?|Fährt dieser Bus ins Zentrum?
+¿Es directo o hay que cambiar?|Ist es direkt oder muss man umsteigen?
+¿Cuántas horas dura el viaje?|Wie viele Stunden dauert die Fahrt?
+¿Me avisa cuando lleguemos?|Sagen Sie mir Bescheid, wenn wir ankommen?
+Quiero bajar aquí, por favor.|Ich möchte hier aussteigen, bitte.
+¿Cuánto cuesta hasta el aeropuerto?|Wie viel kostet es bis zum Flughafen?
+¿Puede usar el taxímetro?|Können Sie das Taxameter benutzen?
+¿Está ocupado este asiento?|Ist dieser Platz besetzt?
+¿Hay baño en el bus?|Gibt es eine Toilette im Bus?
+¿Es seguro dejar el equipaje aquí?|Ist es sicher, das Gepäck hier zu lassen?`},
+{t:'Geld und Preise',w:`el dinero|das Geld|Umgangssprachlich „la plata“
+el efectivo|das Bargeld
+la tarjeta|die Karte
+el cajero automático|der Geldautomat
+la casa de cambio|die Wechselstube
+el banco|die Bank
+el billete|der Geldschein
+la moneda|die Münze
+el cambio|das Wechselgeld / der Wechselkurs|Kleingeld heißt oft „sencillo“ oder „suelto“
+el precio|der Preis
+caro|teuer
+barato|billig
+gratis|kostenlos
+el descuento|der Rabatt
+la propina|das Trinkgeld
+el recibo|die Quittung
+la tienda|der Laden
+el mercado|der Markt
+abierto|geöffnet
+cerrado|geschlossen
+la bolsa|die Tüte
+la talla|die Kleidergröße
+grande|groß
+pequeño|klein|Oft auch „chico“
+comprar|kaufen
+pagar|bezahlen
+vender|verkaufen`,s:`¿Cuánto cuesta?|Wie viel kostet das?
+¿Cuánto es en total?|Wie viel macht das zusammen?
+Es muy caro.|Das ist sehr teuer.
+¿Me puede hacer un descuento?|Können Sie mir einen Rabatt geben?
+¿Tiene algo más barato?|Haben Sie etwas Günstigeres?
+¿Puedo pagar con tarjeta?|Kann ich mit Karte zahlen?
+¿Dónde hay un cajero?|Wo gibt es einen Geldautomaten?
+¿Tiene cambio?|Haben Sie Wechselgeld?
+Solo estoy mirando, gracias.|Ich schaue nur, danke.
+Me lo llevo.|Ich nehme es.
+¿Aceptan dólares?|Nehmen Sie Dollar?`},
+{t:'Essen und Trinken',w:`el restaurante|das Restaurant
+la mesa|der Tisch
+el menú|die Speisekarte|Auch „la carta“
+el menú del día|das Tagesgericht|Günstiges Mittagessen, auch „almuerzo“ oder „comida corrida“
+la cuenta|die Rechnung
+el desayuno|das Frühstück
+el almuerzo|das Mittagessen
+la cena|das Abendessen
+el agua|das Wasser
+el agua sin gas|stilles Wasser
+el jugo|der Saft
+la cerveza|das Bier
+el vino|der Wein
+el café|der Kaffee
+el té|der Tee
+la leche|die Milch
+el hielo|das Eis (im Getränk)
+el pan|das Brot
+el arroz|der Reis
+los frijoles|die Bohnen|In Chile und Argentinien „porotos“
+la papa|die Kartoffel
+el huevo|das Ei
+el queso|der Käse
+la carne|das Fleisch
+el pollo|das Hähnchen
+el pescado|der Fisch
+la sopa|die Suppe
+la ensalada|der Salat
+la verdura|das Gemüse
+la fruta|das Obst
+el aguacate|die Avocado|In Südamerika oft „la palta“
+el plátano|die Banane / Kochbanane|Je nach Land auch „banano“ oder „guineo“
+el helado|das Eis (Dessert)
+la sal|das Salz
+el azúcar|der Zucker
+picante|scharf
+rico|lecker
+para llevar|zum Mitnehmen
+vegetariano|vegetarisch`,s:`Una mesa para dos, por favor.|Einen Tisch für zwei, bitte.
+La carta, por favor.|Die Karte, bitte.
+¿Qué me recomienda?|Was empfehlen Sie mir?
+Quisiera esto, por favor.|Ich hätte gern das hier, bitte.
+Para mí, un café con leche.|Für mich einen Milchkaffee.
+Otra cerveza, por favor.|Noch ein Bier, bitte.
+La cuenta, por favor.|Die Rechnung, bitte.
+¿Es picante?|Ist das scharf?
+No como carne.|Ich esse kein Fleisch.
+Soy alérgico a las nueces.|Ich bin allergisch gegen Nüsse.|Als Frau: „alérgica“. Erdnuss heißt „maní“
+Sin hielo, por favor.|Ohne Eis, bitte.
+¿Se puede tomar el agua de la llave?|Kann man das Leitungswasser trinken?|Auch „agua del grifo“, in Argentinien „de la canilla“
+Tengo hambre.|Ich habe Hunger.
+Tengo sed.|Ich habe Durst.
+¡Está muy rico!|Das ist sehr lecker!`},
+{t:'Weg und Orientierung',w:`¿dónde?|wo?
+la calle|die Straße
+la esquina|die Ecke
+la cuadra|der Häuserblock|Entfernungen werden oft in „cuadras“ angegeben
+la plaza|der Platz
+el centro|das Zentrum
+el barrio|das Viertel
+el mapa|die Karte (Landkarte)
+a la derecha|nach rechts
+a la izquierda|nach links
+derecho|geradeaus|Auch „recto“. Achtung: „derecha“ heißt rechts
+cerca|nah
+lejos|weit
+al lado de|neben
+enfrente de|gegenüber von
+detrás de|hinter
+la entrada|der Eingang / die Eintrittskarte
+el puente|die Brücke
+el semáforo|die Ampel
+la iglesia|die Kirche
+el norte|der Norden
+el sur|der Süden
+el este|der Osten
+el oeste|der Westen`,s:`¿Dónde está el baño?|Wo ist die Toilette?
+¿Dónde está la terminal?|Wo ist der Busbahnhof?
+¿Cómo llego al centro?|Wie komme ich ins Zentrum?
+¿Está lejos?|Ist es weit?
+¿Se puede ir a pie?|Kann man zu Fuß gehen?|Auch „caminando“
+Estoy perdido.|Ich habe mich verlaufen.|Als Frau: „perdida“
+¿Me lo puede mostrar en el mapa?|Können Sie es mir auf der Karte zeigen?
+Está a dos cuadras.|Es ist zwei Blocks entfernt.
+Siga derecho y después a la izquierda.|Gehen Sie geradeaus und dann nach links.
+¿Es seguro caminar por aquí de noche?|Ist es sicher, hier nachts zu laufen?`},
+{t:'Erkunden und Natur',w:`la playa|der Strand
+el mar|das Meer
+la isla|die Insel
+la montaña|der Berg
+el volcán|der Vulkan
+el lago|der See
+el río|der Fluss
+la cascada|der Wasserfall|Auch „la catarata“
+la selva|der Dschungel
+el desierto|die Wüste
+el bosque|der Wald
+el sendero|der Wanderweg
+la caminata|die Wanderung
+el mirador|der Aussichtspunkt
+las ruinas|die Ruinen
+el museo|das Museum
+el parque nacional|der Nationalpark
+el guía|der Guide (Person)
+la excursión|der Ausflug|Meist sagt man einfach „el tour“
+la carpa|das Zelt
+la linterna|die Taschenlampe
+el protector solar|die Sonnencreme|Auch „el bloqueador“
+el repelente|das Mückenspray
+los zapatos|die Schuhe
+nadar|schwimmen
+bucear|tauchen
+caminar|laufen / wandern
+el sol|die Sonne
+la lluvia|der Regen
+el viento|der Wind
+la ola|die Welle
+hermoso|wunderschön
+peligroso|gefährlich`,s:`¿Qué se puede hacer aquí?|Was kann man hier machen?
+¿Cuánto cuesta la entrada?|Wie viel kostet der Eintritt?
+¿A qué hora abre?|Wann öffnet es?
+¿A qué hora cierra?|Wann schließt es?
+¿Qué incluye el tour?|Was ist in der Tour enthalten?
+Queremos reservar un tour para mañana.|Wir möchten eine Tour für morgen buchen.
+¿Se puede nadar aquí?|Kann man hier schwimmen?
+¿Es difícil la caminata?|Ist die Wanderung schwierig?
+¿Necesito un guía?|Brauche ich einen Guide?
+¿Me puede tomar una foto?|Können Sie ein Foto von mir machen?
+¿Va a llover hoy?|Wird es heute regnen?
+Hace mucho calor.|Es ist sehr heiß.
+Hace frío.|Es ist kalt.`},
+{t:'Leute kennenlernen',w:`el nombre|der Name
+el amigo|der Freund
+la amiga|die Freundin
+la familia|die Familie
+el país|das Land
+Alemania|Deutschland
+el viaje|die Reise
+el trabajo|die Arbeit
+la gente|die Leute
+la fiesta|die Party
+la música|die Musik
+bailar|tanzen
+viajar|reisen
+hablar|sprechen
+aprender|lernen
+gustar|gefallen / mögen
+cansado|müde
+feliz|glücklich
+¡salud!|Prost! / Gesundheit!
+¡qué chévere!|wie cool!|Kolumbien, Peru, Ecuador, Venezuela. In Mexiko „qué padre“, in Argentinien „qué copado“`,s:`¿Cómo te llamas?|Wie heißt du?
+Me llamo Alex.|Ich heiße Alex.
+Mucho gusto.|Freut mich.
+¿Cómo estás?|Wie geht es dir?
+Muy bien, gracias. ¿Y tú?|Sehr gut, danke. Und dir?|In Argentinien und Uruguay „¿Y vos?“
+¿De dónde eres?|Woher kommst du?|In Argentinien und Uruguay „¿De dónde sos?“
+Soy de Alemania.|Ich komme aus Deutschland.
+Estoy viajando por tres meses.|Ich reise drei Monate lang.
+Es mi primera vez aquí.|Ich bin zum ersten Mal hier.
+¿A dónde vas después?|Wohin gehst du danach?
+Me gusta mucho este lugar.|Mir gefällt dieser Ort sehr.
+¿Quieres tomar algo?|Möchtest du etwas trinken gehen?
+¡Buen viaje!|Gute Reise!
+¡Que te vaya bien!|Mach's gut!`},
+{t:'Gesundheit und Notfall',w:`¡ayuda!|Hilfe!
+la emergencia|der Notfall
+el médico|der Arzt
+el hospital|das Krankenhaus
+la farmacia|die Apotheke
+el medicamento|das Medikament
+la pastilla|die Tablette
+la policía|die Polizei
+el robo|der Diebstahl
+el seguro de viaje|die Reiseversicherung
+la embajada|die Botschaft
+enfermo|krank
+el dolor|der Schmerz
+la cabeza|der Kopf
+el estómago|der Magen
+el diente|der Zahn
+la fiebre|das Fieber
+la diarrea|der Durchfall
+la tos|der Husten
+la alergia|die Allergie
+la picadura|der Insektenstich
+la herida|die Wunde
+la quemadura de sol|der Sonnenbrand
+el mal de altura|die Höhenkrankheit|In den Anden „el soroche“
+el temblor|das leichte Erdbeben|Ein starkes heißt „terremoto“`,s:`Necesito un médico.|Ich brauche einen Arzt.
+Me siento mal.|Ich fühle mich schlecht.
+Me duele aquí.|Es tut mir hier weh.
+Me duele la cabeza.|Ich habe Kopfschmerzen.
+Tengo fiebre.|Ich habe Fieber.
+¿Dónde está la farmacia más cercana?|Wo ist die nächste Apotheke?
+¿Tiene algo para el dolor?|Haben Sie etwas gegen Schmerzen?
+¿Cuántas veces al día?|Wie oft am Tag?
+Me robaron el celular.|Mir wurde das Handy gestohlen.
+Perdí mi pasaporte.|Ich habe meinen Reisepass verloren.
+Llame a la policía, por favor.|Rufen Sie bitte die Polizei.
+¡Déjeme en paz!|Lassen Sie mich in Ruhe!`},
+{t:'Handy und Alltag',w:`el celular|das Handy
+el cargador|das Ladegerät
+la batería|der Akku
+la tarjeta SIM|die SIM-Karte|Auch „el chip“
+los datos|die mobilen Daten
+la señal|der Empfang (Netz)
+la recarga|die Aufladung (Prepaid)
+la clave|das Passwort / die PIN
+el supermercado|der Supermarkt
+el jabón|die Seife
+el champú|das Shampoo
+el cepillo de dientes|die Zahnbürste
+la pasta de dientes|die Zahnpasta
+los lentes de sol|die Sonnenbrille
+la basura|der Müll
+querer|wollen
+necesitar|brauchen
+tener|haben
+poder|können
+ir|gehen / fahren
+buscar|suchen
+esperar|warten / hoffen
+bueno|gut (Eigenschaft)
+malo|schlecht (Eigenschaft)
+frío|kalt
+caliente|heiß (Dinge)|Beim Wetter: „hace calor“
+fácil|einfach
+difícil|schwierig`,s:`Quiero comprar una tarjeta SIM.|Ich möchte eine SIM-Karte kaufen.
+¿Hay wifi aquí?|Gibt es hier WLAN?
+¿Puedo cargar mi celular aquí?|Kann ich hier mein Handy laden?
+No tengo señal.|Ich habe keinen Empfang.
+¿Me da su número de WhatsApp?|Geben Sie mir Ihre WhatsApp-Nummer?
+Busco un supermercado.|Ich suche einen Supermarkt.
+Un momento, por favor.|Einen Moment, bitte.
+¿Puedo usar el baño?|Darf ich die Toilette benutzen?`}
+];
+const $=i=>document.getElementById(i),KEY='spanisch-unterwegs-v1',DAY=864e5,WAIT=[0,1,3,7,14,30],N=10;
+const esc=s=>s.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';');
+const ITEMS=DATA.flatMap((d,t)=>['w','s'].flatMap(k=>d[k].split('\n').map((l,n)=>{const [es,de,tip]=l.split('|');return{es,de,tip,t,k,n}})));
+const BY=new Map(ITEMS.map(i=>[i.es,i]));
+// p: Lernstand je "Richtung:Spanisch" -> [Stufe, fällig am]; round: laufende Runde
+let st={view:'learn',topic:'all',dir:'de',kind:'all',q:'',p:{},round:null};
+try{Object.assign(st,JSON.parse(localStorage.getItem(KEY)))}catch{}
+if(st.topic!=='all'&&!DATA[st.topic])st.topic='all';
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch{}};
+const ICON='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9zm13 3a4 4 0 0 0-2-3.5v7a4 4 0 0 0 2-3.5zm-2-8.8v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
+const canSay='speechSynthesis' in window;
+const LANGS=['es-MX','es-US','es-CO','es-419','es-AR','es-CL','es-PE'];
+function say(t){
+  const u=new SpeechSynthesisUtterance(t),vs=speechSynthesis.getVoices().map(v=>[v,v.lang.replace('_','-')]);
+  const v=LANGS.map(l=>vs.find(x=>x[1]===l)).find(Boolean)||vs.find(x=>x[1].startsWith('es'));
+  u.lang=v?v[1]:'es-MX';if(v)u.voice=v[0];u.rate=.85;
+  speechSynthesis.cancel();speechSynthesis.speak(u);
+}
+if(canSay)speechSynthesis.getVoices();
+const pool=()=>ITEMS.filter(i=>(st.topic==='all'||i.t==st.topic)&&(st.kind==='all'||i.k===st.kind));
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+function newRound(){
+  const now=Date.now(),c=pool().flatMap(i=>(st.dir==='mix'?shuffle(['de','es']):[st.dir]).map(d=>({i,id:d+':'+i.es,p:st.p[d+':'+i.es]})));
+  const due=c.filter(x=>x.p&&x.p[1]<=now).sort((a,b)=>a.p[1]-b.p[1]);
+  const fresh=shuffle(c.filter(x=>!x.p)).sort((a,b)=>(a.i.n>>2)-(b.i.n>>2)); // Wichtigstes steht vorn in den Listen
+  const later=c.filter(x=>x.p&&x.p[1]>now).sort((a,b)=>a.p[1]-b.p[1]);
+  const seen=new Set(),pick=[];
+  for(const x of [...due,...fresh,...later])if(pick.length<N&&!seen.has(x.i.es)){seen.add(x.i.es);pick.push(x.id)}
+  st.round={queue:shuffle(pick),total:pick.length,done:0,miss:[],open:false};
+}
+function answer(ok){
+  const r=st.round,id=r.queue.shift(),old=st.p[id];
+  if(ok){
+    // Beim ersten Mal gleich gewusst: eine Stufe überspringen
+    const b=Math.min(old?old[0]+1:2,5);
+    st.p[id]=[b,Date.now()+WAIT[b]*DAY];r.done++;
+  }else{
+    st.p[id]=[0,Date.now()];if(!r.miss.includes(id))r.miss.push(id);
+    r.queue.splice(3,0,id);
+  }
+  r.open=false;save();draw();
+}
+function reveal(){if(st.round.queue.length&&!st.round.open){st.round.open=true;save();draw();$('yes').focus({preventScroll:true})}}
+function draw(){
+  for(const g of ['view','dir','kind'])for(const b of $(g).children)b.setAttribute('aria-pressed',b.dataset.v===st[g]);
+  $('topic').value=st.topic;$('learn').hidden=st.view!=='learn';$('list').hidden=st.view!=='list';$('dir').hidden=st.view==='list';
+  if(st.view==='list')return drawList();
+  const r=st.round,id=r.queue[0],card=$('card'),acts=$('acts');
+  const vis=Math.min(600,$('road').clientWidth||343); // sichtbarer Ausschnitt der 600 breiten Szene
+  $('bus').style.transform=`translateX(${(600-vis)/2+6+(vis-128)*r.done/r.total}px)`;
+  const ps=pool(),known=ps.filter(i=>['de','es'].some(d=>(st.p[d+':'+i.es]||[0])[0]>=2)).length;
+  $('stat').textContent=`Runde: ${r.done} von ${r.total} · Gelernt: ${known} von ${ps.length}`;
+  if(!id){
+    card.innerHTML=`<span class="big">¡Muy bien!</span><span>${r.total-r.miss.length} von ${r.total} auf Anhieb gewusst</span>`+(r.miss.length?`<small>Zum Merken: ${r.miss.map(m=>{const i=BY.get(m.slice(3));return `<b lang="es">${esc(i.es)}</b> (${esc(i.de)})`}).join(', ')}</small>`:'');
+    acts.innerHTML='<button class="go" id="next">Nächste Runde</button>';return;
+  }
+  const i=BY.get(id.slice(3)),fromDe=id.startsWith('de'),es=`lang="es"`,de=`lang="de"`;
+  card.innerHTML=`<small>${esc(DATA[i.t].t)} · ${fromDe?'auf Spanisch?':'auf Deutsch?'}</small><span class="big" ${fromDe?de:es}>${esc(fromDe?i.de:i.es)}</span>`
+    +(r.open?`<span class="big ans" ${fromDe?es:de}>${esc(fromDe?i.es:i.de)}</span>${i.tip?`<small>${esc(i.tip)}</small>`:''}`:'<small>Antippen zum Umdrehen</small>')
+    +(canSay&&(r.open||!fromDe)?`<button id="say">${ICON} Anhören</button>`:'');
+  acts.innerHTML=r.open?'<button id="no">Nochmal</button><button class="go" id="yes">Gewusst</button>':'<button class="go" id="show">Umdrehen</button>';
+}
+const plain=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+function drawList(){
+  const q=plain(st.q.trim()),hit=pool().filter(i=>!q||plain(i.es+' '+i.de+' '+(i.tip||'')).includes(q));
+  $('out').innerHTML=DATA.map((d,t)=>{const l=hit.filter(i=>i.t===t);return l.length?`<h2>${esc(d.t)}</h2><ul>${l.map(i=>`<li><div><b lang="es">${esc(i.es)}</b>${esc(i.de)}${i.tip?`<br><span class="muted">${esc(i.tip)}</span>`:''}</div>${canSay?`<button data-say="${esc(i.es)}" aria-label="${esc(i.es)} anhören">${ICON}</button>`:''}</li>`).join('')}</ul>`:''}).join('')||'<p>Nichts gefunden. Suche ein anderes Wort oder wähle „Alle Themen“.</p>';
+}
+$('topic').innerHTML='<option value="all">Alle Themen</option>'+DATA.map((d,t)=>`<option value="${t}">${esc(d.t)}</option>`).join('');
+$('q').value=st.q;
+const change=(k,v)=>{if(st[k]===v)return;st[k]=v;if(k!=='view')newRound();save();draw()};
+for(const g of ['view','dir','kind'])$(g).onclick=e=>{const b=e.target.closest('button');if(b)change(g,b.dataset.v)};
+$('topic').onchange=e=>change('topic',e.target.value);
+$('q').oninput=e=>{st.q=e.target.value;save();drawList()};
+$('out').onclick=e=>{const b=e.target.closest('[data-say]');if(b)say(b.dataset.say)};
+$('card').onclick=e=>{if(e.target.closest('#say'))say(st.round.queue[0].slice(3));else reveal()};
+$('acts').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.id==='show')reveal();else if(b.id==='next'){newRound();save();draw()}else answer(b.id==='yes')};
+addEventListener('resize',()=>{if(st.view==='learn')draw()});
+addEventListener('keydown',e=>{
+  if(st.view!=='learn'||e.target.matches('select,input'))return;
+  if(st.round.open&&(e.key==='1'||e.key==='2'))answer(e.key==='2');
+  else if((e.key===' '||e.key==='Enter')&&!e.target.closest('button')){e.preventDefault();reveal()}
+});
+if(!st.round||![...st.round.queue,...st.round.miss].every(x=>BY.has(x.slice(3))))newRound();
+draw();
+// Auf GitHub Pages: Service Worker der Haupt-App mitnutzen, damit die Seite offline läuft
+if(location.hostname.endsWith('.github.io')&&'serviceWorker' in navigator)navigator.serviceWorker.register('../sw.js',{scope:'../'}).catch(()=>{});
+}
+</script>
+</body>
+</html>
