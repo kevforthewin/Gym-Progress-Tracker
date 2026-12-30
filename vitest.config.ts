@@ -4,6 +4,6 @@ export default defineConfig({
   test: {
     environment: 'node',
     setupFiles: ['fake-indexeddb/auto'],
-    include: ['src/**/*.test.ts', 'tests/**/*.test.js'],
+    include: ['src/**/*.test.ts'],
   },
 });

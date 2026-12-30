@@ -12,8 +12,6 @@ export default defineConfig({
     VitePWA({
       registerType: 'autoUpdate',
       includeAssets: ['icon.svg'],
-      // public/scanner ist eine eigene App mit eigenem Service Worker.
-      workbox: { globIgnores: ['scanner/**'], navigateFallbackDenylist: [/\/scanner(\/|$)/] },
       manifest: {
         name: 'Gym Progress Tracker',
         short_name: 'GymTrack',
