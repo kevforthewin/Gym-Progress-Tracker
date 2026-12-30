@@ -84,6 +84,11 @@ npm run preview
 
 > ⚠️ Daten liegen nur im Browser des jeweiligen Geräts. Regelmäßig unter *Mehr → Backup exportieren* sichern.
 
+## Scanner (eigene Mini-App)
+`public/scanner/` ist eine eigenständige App ohne Build und ohne Abhängigkeiten zur Gym-App: Foto aufnehmen, Blatt wird
+erkannt und entzerrt, als PDF über das iOS-Teilen-Menü verschicken. Alles läuft auf dem Gerät, nichts wird hochgeladen.
+Erreichbar unter `https://<user>.github.io/<repo>/scanner/`, dort „Zum Home-Bildschirm“. Tests: `tests/scanner.test.js`.
+
 ## Struktur
 ```
 src/

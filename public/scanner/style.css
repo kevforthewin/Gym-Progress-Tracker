@@ -1,0 +1,55 @@
+:root {
+  --bg: #fff; --fg: #15181b; --soft: #eceff1; --muted: #5a636b; --accent: #0b6bcb; --on-accent: #fff;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #111315; --fg: #f1f3f4; --soft: #262a2e; --muted: #a3adb5; --accent: #6bb3ff; --on-accent: #06213b; }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { height: 100%; margin: 0; overflow: hidden; }
+body { background: var(--bg); color: var(--fg); font: 17px/1.35 -apple-system, system-ui, sans-serif; -webkit-tap-highlight-color: transparent; }
+main {
+  height: 100dvh; display: flex; flex-direction: column; gap: 12px;
+  padding: max(12px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+}
+#start { justify-content: flex-end; }
+h1 { margin: auto 0; font-size: 40px; letter-spacing: -0.02em; text-align: center; }
+header { display: flex; justify-content: space-between; }
+footer { display: grid; gap: 12px; }
+
+.btn {
+  display: flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 18px;
+  border: 0; border-radius: 14px; background: var(--soft); color: var(--fg);
+  font: inherit; font-weight: 600; cursor: pointer; user-select: none; -webkit-user-select: none; touch-action: manipulation;
+}
+.btn:active { opacity: 0.7; }
+.primary { background: var(--accent); color: var(--on-accent); }
+.plain { background: none; color: var(--accent); min-height: 44px; padding: 0 4px; font-weight: 500; }
+.big { min-height: 72px; font-size: 20px; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.btn:focus-visible, .btn:has(input:focus-visible), .corner:focus-visible, fieldset label:has(:focus-visible) { outline: 3px solid var(--accent); outline-offset: 3px; }
+input[type='file'], fieldset input, legend { position: absolute; width: 1px; height: 1px; overflow: hidden; opacity: 0; clip-path: inset(50%); }
+
+#stage { position: relative; flex: 1; min-height: 0; display: grid; place-items: center; }
+#photo { position: relative; touch-action: none; }
+#view { display: block; width: 100%; height: 100%; }
+#outline { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+#outline polygon { fill: rgb(56 152 255 / 0.18); stroke: #3898ff; stroke-width: 2.5; }
+.corner { position: absolute; width: 48px; height: 48px; margin: -24px 0 0 -24px; padding: 0; border: 0; background: none; touch-action: none; }
+.corner::after { content: ''; position: absolute; inset: 12px; border-radius: 50%; border: 3px solid #fff; background: rgb(56 152 255 / 0.55); box-shadow: 0 0 0 1px rgb(0 0 0 / 0.4); }
+#loupe { position: absolute; top: 0; left: 0; width: 120px; height: 120px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 2px 12px rgb(0 0 0 / 0.4); pointer-events: none; }
+
+fieldset { display: grid; grid-template-columns: 1fr 1fr; margin: 0; padding: 3px; border: 0; border-radius: 12px; background: var(--soft); }
+fieldset label { position: relative; text-align: center; border-radius: 9px; }
+fieldset span { display: block; padding: 10px; border-radius: 9px; color: var(--muted); }
+fieldset input:checked + span { background: var(--bg); color: var(--fg); font-weight: 600; }
+
+#list { flex: 1; min-height: 0; overflow-y: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 16px; align-content: start; padding: 4px; }
+#list button { padding: 0; border: 0; background: none; color: var(--muted); font: inherit; font-size: 14px; cursor: pointer; }
+#list img { display: block; width: 100%; margin-bottom: 6px; border-radius: 4px; box-shadow: 0 0 0 1px rgb(128 128 128 / 0.35), 0 3px 10px rgb(0 0 0 / 0.15); }
+#list.single { grid-template-columns: minmax(0, 340px); justify-content: center; }
+.name { display: grid; gap: 4px; color: var(--muted); font-size: 14px; }
+.name input { min-width: 0; min-height: 48px; padding: 0 14px; border: 0; border-radius: 12px; background: var(--soft); color: var(--fg); font: inherit; font-size: 17px; }
+
+#busy { position: fixed; inset: 0; display: grid; place-items: center; background: color-mix(in srgb, var(--bg) 75%, transparent); font-weight: 600; }
