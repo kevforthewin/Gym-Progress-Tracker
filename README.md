@@ -76,11 +76,6 @@ npm run build      # Produktions-Build nach dist/
 npm run preview
 ```
 
-## Spanisch für unterwegs (`/spanisch/`)
-Eigenständige Karteikarten-App (DE ⇄ ES, Reisen in Lateinamerika) in einer Datei: `public/spanisch/index.html`.
-Unabhängig vom Tracker, wird mit veröffentlicht unter `https://<user>.github.io/<repo>/spanisch/` und läuft offline.
-Neue Vokabeln: Zeile `Spanisch|Deutsch|Hinweis` in der `DATA`-Liste ergänzen.
-
 ## Deployment (GitHub Pages)
 1. Repo → *Settings → Pages → Source: GitHub Actions*.
 2. Push auf `main` → Workflow `.github/workflows/deploy.yml` testet, baut und veröffentlicht unter
